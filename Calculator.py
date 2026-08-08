@@ -3,14 +3,17 @@ import pygame
 pygame.init()
 pygame.font.init()
 
+#windows creation and font specialization 
 size = 580, 550
 Screen = pygame.display.set_mode(size)
 pygame.display.set_caption("CALCULATOR")
 font = pygame.font.Font("Pixeltype.ttf", 40)
+
 Clock = pygame.time.Clock()
-run = True
+
 my_rect = pygame.Rect(0, 0, 480, 100)
 my_rect.center = (290, 65)
+
 Num_Grid = [
     ("1", 50, 150), ("2", 150, 150), ("3", 250,
                                       150), ("+", 350, 150), ("Back", 450, 150),
@@ -22,7 +25,7 @@ Num_Grid = [
                                       450), ("/", 350, 450), (")", 450, 450)
 ]
 
-
+#Button Class
 class Button:
     def __init__(self, text, x, y, width, height, enabled):
         self.text = text
@@ -55,7 +58,7 @@ for i in Num_Grid:
     Buttons.append(Button(i[0], i[1], i[2], 75, 75, True))
 
 txt = []
-
+run = True
 while run:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
