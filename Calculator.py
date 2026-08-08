@@ -75,7 +75,7 @@ while run:
 #what happens if a key is clicked 
         for key in Buttons:
             if key.click(event):
-                Calc_txt.append(key.a[0])
+                Calc_txt.append(key.text)
 
 #Colour of window
     Screen.fill("White")
