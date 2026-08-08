@@ -3,18 +3,21 @@ import pygame
 pygame.init()
 pygame.font.init()
 
+#application clock(fps)
+Clock = pygame.time.Clock()
+
 #windows creation and font specialization 
 size = 580, 550
 Screen = pygame.display.set_mode(size)
 pygame.display.set_caption("CALCULATOR")
 font = pygame.font.Font("Pixeltype.ttf", 40)
 
-Clock = pygame.time.Clock()
+#Calc Screen Rectangle 
+Display_rect = pygame.Rect(0, 0, 480, 100)
+Display_rect.center = (290, 65)
 
-my_rect = pygame.Rect(0, 0, 480, 100)
-my_rect.center = (290, 65)
-
-Num_Grid = [
+#creating key grid
+Key_Grid = [
     ("1", 50, 150), ("2", 150, 150), ("3", 250,
                                       150), ("+", 350, 150), ("Back", 450, 150),
     ("4", 50, 250), ("5", 150, 250), ("6", 250,
@@ -36,6 +39,7 @@ class Button:
         self.enabled = enabled
         self.rect = pygame.Rect((self.x, self.y, self.width, self.height))
 
+#draw function to draw buttons
     def draw(self):
         mouse_pos = pygame.mouse.get_pos()
         colour = "light gray" if self.rect.collidepoint(mouse_pos) else "Gray"
@@ -46,37 +50,48 @@ class Button:
         txt_rect = button_text.get_rect(center=self.rect.center)
         Screen.blit(button_text, txt_rect)
 
+#function to establish a click action 
     def click(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if self.rect.collidepoint(event.pos) and self.enabled:
                 return True
         return False
 
-
+#List of Buttons to be created 
 Buttons = []
-for i in Num_Grid:
-    Buttons.append(Button(i[0], i[1], i[2], 75, 75, True))
+for a in Key_Grid:
+    Buttons.append(Button(a[0], a[1], a[2], 75, 75, True))
 
-txt = []
+#text to be shown on calc screen
+Calc_txt = []
+
+#system running the calculator 
 run = True
 while run:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             run = False
 
-        for num in Buttons:
-            if num.click(event):
-                txt.append(num.text)
+#what happens if a key is clicked 
+        for key in Buttons:
+            if key.click(event):
+                Calc_txt.append(key.a[0])
 
+#Colour of window
     Screen.fill("White")
-    Display = pygame.draw.rect(Screen, "gray", my_rect, 0, 5)
-    Display = pygame.draw.rect(Screen, "black", my_rect, 4, 5)
+
+#creation of calc screen 
+    Display = pygame.draw.rect(Screen, "gray", Display_rect, 0, 5)
+    Display = pygame.draw.rect(Screen, "black", Display_rect, 4, 5)
     for n in txt:
-        Scrn_txt = font.render(n, True, "Black")
-        TXT_rect = Scrn_txt.get_rect(450, 100)
-    for pos in Buttons:
-        pos.draw()
-    Screen.blit(Scrn_txt, TXT_rect)
+        Calc_Scrn_txt = font.render(n, True, "Black")
+        Display_txt_rect = Calc_Scrn_txt.get_rect(450, 100)
+
+#drawing Buttons and display on window
+    for symbol in Buttons:
+        symbol.draw()
+    Calc_Screen.blit(Calc_Scrn_txt, Display_txt_rect)
+
     pygame.display.flip()
     Clock.tick(60)
 pygame.quit()
