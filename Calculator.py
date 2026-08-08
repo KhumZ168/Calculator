@@ -85,12 +85,12 @@ while run:
     Display = pygame.draw.rect(Screen, "black", Display_rect, 4, 5)
     for n in txt:
         Calc_Scrn_txt = font.render(n, True, "Black")
-        Display_txt_rect = Calc_Scrn_txt.get_rect(450, 100)
+        Display_txt_rect = Calc_Scrn_txt.get_rect(top_left=450, 100)
 
 #drawing Buttons and display on window
     for symbol in Buttons:
         symbol.draw()
-    Calc_Screen.blit(Calc_Scrn_txt, Display_txt_rect)
+    Screen.blit(Calc_Scrn_txt, Display_txt_rect)
 
     pygame.display.flip()
     Clock.tick(60)
